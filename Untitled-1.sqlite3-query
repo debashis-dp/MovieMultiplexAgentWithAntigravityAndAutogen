@@ -1,0 +1,38 @@
+-- database: ./movie.sqlite3
+
+CREATE TABLE movie (
+    movie_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    movie_name TEXT NOT NULL,
+    genre TEXT NOT NULL,
+    duration_minutes INTEGER
+);
+CREATE TABLE multiplex (
+    multiplex_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    multiplex_name TEXT NOT NULL,
+    location TEXT
+);
+CREATE TABLE hall (
+    hall_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    multiplex_id INTEGER NOT NULL,
+    hall_name TEXT NOT NULL,
+    FOREIGN KEY (multiplex_id) REFERENCES multiplex(multiplex_id)
+);
+CREATE TABLE show_schedule (
+    show_id INTEGER PRIMARY KEY,
+    movie_id INTEGER NOT NULL,
+    hall_id INTEGER NOT NULL,
+    show_date TEXT NOT NULL,
+    show_time TEXT NOT NULL,
+    FOREIGN KEY (movie_id) REFERENCES movie(movie_id),
+    FOREIGN KEY (hall_id) REFERENCES hall(hall_id)
+);
+
+INSERT INTO movie (movie_name,genre,duration_minutes)VALUES("Sky Journey", "Adventure", 135),("Laugh Out Loud", "Comedy", 110),("The Last Signal", "Sci-Fi", 145);
+INSERT INTO multiplex (multiplex_name,location)VALUES("Central Multiplex", "Kolkata"),("Riverside Cinemas", "Kolkata");
+INSERT INTO hall (multiplex_id,hall_name)VALUES(1, "Hall 1"), (1, "Hall 2"),
+            (2, "Hall A"), (2, "Hall B");
+INSERT INTO show_schedule (movie_id,hall_id,show_date,show_time)VALUES (1, 2, "2026-11-27", "10:30"),
+            (2, 2, "2026-11-27", "13:15"),
+            (3, 3, "2026-11-27", "18:45"),
+            (1, 4, "2026-11-27", "16:00"),
+            (2, 3, "2026-11-27", "19:30");
